@@ -1,0 +1,31 @@
+services:
+  arcane:
+    image: ghcr.io/getarcaneapp/arcane
+    container_name: arcane
+    labels:
+      caddy: ${HOMELAB_DOMAIN}
+      caddy.reverse_proxy: "{{ upstreams 3552 }}"
+      homepage.group: Infra
+      homepage.name: arcane
+      homepage.href: https://${HOMELAB_DOMAIN}
+      homepage.icon: sh-arcane
+      homepage.description: Docker gui
+    ports:
+      - '3552:3552'
+    networks:
+      - caddy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data:/app/data
+      - /srv/docker:/srv/docker
+    environment:
+      - APP_URL=http://${HOMELAB_DOMAIN}:3552
+      - PUID=1000
+      - PGID=1000
+    env_file:
+      - .env
+    restart: unless-stopped
+
+networks:
+  caddy:
+    external: true

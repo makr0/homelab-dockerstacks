@@ -1,0 +1,24 @@
+services:
+  wallos:
+    container_name: wallos
+    image: bellamy/wallos:latest
+    labels:
+      homepage.group: Apps
+      homepage.name: Abo Alarm
+      homepage.icon: sh-wallos
+      homepage.href: https://${HOMELAB_DOMAIN}
+      caddy: ${HOMELAB_DOMAIN}
+      caddy.reverse_proxy: "{{upstreams 80}}"
+    environment:
+      TZ: 'Europe/Berlin'
+    # Volumes store your data between container upgrades
+    volumes:
+      - './db:/var/www/html/db'
+      - './logos:/var/www/html/images/uploads/logos'
+    restart: unless-stopped
+    networks:
+      - caddy
+
+networks:
+  caddy:
+    external: true

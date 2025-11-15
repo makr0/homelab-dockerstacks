@@ -1,0 +1,9 @@
+# alle Unterverzeichnisse  ignorieren
+**
+
+# ausser die compose.yaml dateien
+!*/
+!*/compose.yaml
+!*/.env.dist
+!.gitignore
+

@@ -1,0 +1,19 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    restart: unless-stopped
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: home.home.lab
+    labels:
+      caddy: ${HOMELAB_DOMAIN}
+      caddy.reverse_proxy: "{{upstreams 3000}}"
+      com.centurylinklabs.watchtower.enable: true
+    networks:
+      - caddy
+    volumes:
+      - ./data/:/app/config
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+networks:
+  caddy:
+    external: true

@@ -1,0 +1,22 @@
+services:
+  template:
+    image: containous/whoami:v1.3.0
+    labels:
+      caddy: ${HOMELAB_DOMAIN}
+      caddy.reverse_proxy: "{{upstreams 80}}"
+      homepage.group: Apps
+      homepage.name: Whoami
+      homepage.icon: si-googlebigtable
+      homepage.href: https://${HOMELAB_DOMAIN}
+      homepage.description: from template
+    env_file:
+      - .env
+    volumes:
+      - /data/certs/HTP_root_ca.crt:/usr/local/share/ca-certificates/HTP_root_ca.crt:ro
+
+    networks:
+     - caddy
+
+networks:
+  caddy:
+    external: true
